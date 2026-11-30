@@ -25,7 +25,7 @@ Role TINYINT(1) NOT NULL,
 Username VARCHAR(20) NOT NULL); 
 ");
 $stmt->execute();
-echo("tbluser made");
+echo(" tbluser made");
 
 
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
@@ -37,5 +37,27 @@ Category VARCHAR(20) NOT NULL,
 Price DECIMAL (15,2) NOT NULL);
 ");
 $stmt->execute();
-echo("Food table made");
+echo(" Food table made");
+
+$stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
+CREATE TABLE tblorder
+(OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+UserID INT(4) NOT NULL,
+Dateplaced DATETIME NOT NULL,
+Status VARCHAR (20))
+");
+$stmt->execute();
+echo(" order table made");
+
+
+$stmt= $conn->prepare("DROP TABLE IF EXISTS tblbasket;
+CREATE TABLE tblbasket
+(OrderID INT(4) NOT NULL,
+FoodID INT(4) NOT NULL,
+Quantity INT(4) DEFAULT 1,
+PRIMARY KEY (OrderID, FoodID));
+");
+$stmt->execute();
+echo(" basket table made");
+
 ?>
