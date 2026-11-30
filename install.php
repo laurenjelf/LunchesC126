@@ -34,12 +34,12 @@ CREATE TABLE tblfood
 Name VARCHAR(40) NOT NULL,
 Description VARCHAR(200) NOT NULL,
 Category VARCHAR(20) NOT NULL,
-Price DECIMAL (15,2) NOT NULL);
+Price DECIMAL(15,2) NOT NULL);
 ");
 $stmt->execute();
 echo(" Food table made");
 
-$stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
+$stmt= $conn->prepare("DROP TABLE IF EXISTS tblorder;
 CREATE TABLE tblorder
 (OrderID INT(4) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
 UserID INT(4) NOT NULL,
