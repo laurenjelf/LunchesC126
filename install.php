@@ -26,7 +26,15 @@ Username VARCHAR(20) NOT NULL);
 ");
 $stmt->execute();
 echo(" tbluser made");
-
+$stmt = $conn->prepare("DROP TABLE IF EXISTS tblusers;
+INSERT INTO tblusers
+(UserID,Forename,Surname,Password,Year,House,Balance,Role,Username)
+VALUES
+(NULL,'bob','t','123',12,'sr',12.50,'bobttt'),
+(NULL,'triple','ttt','123','w',1200,'triplet');
+");
+;
+$stmt->execute();
 
 $stmt= $conn->prepare("DROP TABLE IF EXISTS tblfood;
 CREATE TABLE tblfood
